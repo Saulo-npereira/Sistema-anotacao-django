@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'anotacoes/styleconfig.css'%}">
+</head>
+<body>
+    <br>
+    <div class="conta">
+        <h1 style="color: #17323f;">👤 Conta</h1>
+        <p>Username: {{request.user}}</p>
+        <p>Email: {{request.user.email}}</p>
+        <p>Password: ***</p> 
+        <a href="{% url 'anotacoes:alterar_usuario' %}">Alterar dados</a>
+    </div>
+    <br>
+    <div class="Seguranca">
+        <h1 style="color: #17323f;">🔐 Segurança</h1>
+        <a href="{% url 'anotacoes:logout' %}">Sair da conta</a>
+        <a href="{% url 'anotacoes:delete_user' %}">Deletar conta</a>
+    </div>
+    <a href="{%url 'anotacoes:criar_anotacao'%}" class="voltar"><img src="{% static 'img/voltaricon.png' %}" alt=""></a>
+    
+</body>
+<footer>
+    <p>© 2026 - Sistema de Anotações</p>
+    <p>Desenvolvido por Saulo</p>
+</footer>
+</html>

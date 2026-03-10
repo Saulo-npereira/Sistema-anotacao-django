@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'anotacoes/stylecadastrar.css' %}">
+</head>
+<header>
+    <a href="{% url 'anotacoes:login' %}" class="login" style="color: #f0f4ff;">Login</a>
+</header>
+<body>
+    <h1>Cadastre-se</h1>
+    <form action="" method="post"> {% csrf_token %}
+        <input type="text" name='username' placeholder="Username..." class="input"><br>
+        <input type="email" name='email' placeholder="Email..." class="input"><br>
+        <input type="password" name='password' placeholder="Password..." class="input"><br>
+        <input type="submit" value="Cadastrar" class="input">
+    </form>
+    <p style="color: #f0f4ff;">{{message}}</p>
+</body>
+<footer>
+    <p>© 2026 - Sistema de Anotações</p>
+    <p>Desenvolvido por Saulo</p>
+</footer>
+</html>
