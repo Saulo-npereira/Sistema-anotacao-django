@@ -73,6 +73,14 @@ def cadastrar(request:HttpRequest):
         email = request.POST.get('email')
         password = request.POST.get('password')
 
+        existe_espaco = username.split()
+        if len(existe_espaco) > 1:
+            context = {
+                'message': 'Não pode ter espaço no username'
+            }
+            return render(request, 'cadastrar.html', context)
+        
+
         user = User.objects.filter(username=username).first()
 
         if user:
@@ -116,6 +124,7 @@ def alterar_usuario(request:HttpRequest):
             user.set_password(password)
 
         user.save()
+        login(request, user)
         return redirect('anotacoes:configuracoes')
 
     return render(request, 'alterar_usuario.html')
